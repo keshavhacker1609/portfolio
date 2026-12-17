@@ -26,7 +26,7 @@ See [`SETUP.md`](./SETUP.md) for adding your résumé, photo, and wiring the
 contact form to Formspree.
 
 ## Featured work
-- **ObscuraAI** — Adversarial demographic leakage auditing & mitigation framework
+- **ObscuraAI** — measures demographic leakage in face embeddings and compares LEACE, adversarial training and noise as defences
 - **AutoJustice AI NEXUS** — AI-powered FIR automation for Indian law enforcement
 - **TrustLens** — 5-layer ML fraud detection (4th / 200+ teams, Ideathon 6.0)
 - **EduBid** — India's first reverse-auction education loan marketplace

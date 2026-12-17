@@ -754,8 +754,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       <p>I recently completed a backend engineering internship at EvoDoc — a HealthTech startup building privacy-first clinical digitization infrastructure. Alongside, I lead technical initiatives as Technical Team Lead at DSA SRMIST and am an active member of CODENEX Club SRMIST.</p>
     </div>
     <div class="sr">
-      <div class="si rv"><span class="sn" data-target="200" data-suffix="K+">0</span><span class="sk">ObscuraAI Samples</span></div>
-      <div class="si rv d1"><span class="sn" data-target="984" data-suffix="%" data-dec="1">0</span><span class="sk">Demographic Parity</span></div>
+      <div class="si rv"><span class="sn" data-target="3" data-suffix="">0</span><span class="sk">Privacy Defences Benchmarked</span></div>
+      <div class="si rv d1"><span class="sn" data-target="5" data-suffix="">0</span><span class="sk">Seeds per Reported Result</span></div>
       <div class="si rv d2"><span class="sn" data-target="15" data-suffix="+">0</span><span class="sk">Hackathons</span></div>
       <div class="si rv d3"><span class="sn" data-target="10" data-suffix="+">0</span><span class="sk">Ideathons</span></div>
       <div class="si rv d4"><span class="sn" data-target="6" data-suffix="">0</span><span class="sk">Live Projects</span></div>
@@ -818,18 +818,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
             <a href="https://github.com/keshavhacker1609/ObscuraAI" target="_blank" rel="noopener" class="bv">GitHub ↗</a>
           </div>
         </div>
-        <h3 class="pt">ObscuraAI — Adversarial Demographic Leakage Auditing &amp; Mitigation Framework</h3>
+        <h3 class="pt">ObscuraAI — Measuring and Removing Demographic Leakage in Face Embeddings</h3>
         <p class="ptg">What does your face recognition model secretly know about you?</p>
-        <p class="pd">A full-stack AI privacy research framework to detect, reduce, and document sensitive demographic attribute leakage in face recognition embedding spaces. Built to address a critical gap: models that are accurate but quietly expose gender, age, and ethnicity through their embeddings.</p>
+        <p class="pd">A research codebase and dashboard that measures how much gender, age and ethnicity information face-recognition embeddings carry, compares three ways of removing it, and reports what each one costs in verification accuracy. Current results are on a controlled synthetic testbed; a real-embedding pipeline (ArcFace on FairFace) is included.</p>
         <div class="ps">
-          <div class="psi">200,000 samples audited · <strong style="color:#fff">98.4% demographic parity</strong> post-mitigation</div>
-          <div class="psi">Adversarial audit: LR + MLP attacker models (AUC scoring)</div>
-          <div class="psi">Gradient Reversal Layer (GRL) for adversarial disentanglement (TAR@FAR metric)</div>
-          <div class="psi">Gaussian Noise Injection · IEEE-style Model Cards · Cryptographic Audit Logs</div>
-          <div class="psi">7 publication-quality visualizations · React dashboard with live pipeline monitoring</div>
+          <div class="psi">Linear and MLP probes, scored by AUC on held-out identities</div>
+          <div class="psi">LEACE erasure vs gradient-reversal training vs Gaussian noise, all re-audited with fresh probes</div>
+          <div class="psi">Verification utility measured as TAR@FAR on test identities</div>
+          <div class="psi"><span data-ob="seeds">Multi</span>-seed benchmark with mean ± std · 8 unit tests · results file hashed into the model card</div>
+          <div class="psi">FastAPI backend · React dashboard</div>
         </div>
         <div class="pstk">
-          <span class="chip">PyTorch</span><span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">Vite</span><span class="chip">Recharts</span><span class="chip">scikit-learn</span>
+          <span class="chip">PyTorch</span><span class="chip">scikit-learn</span><span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">Recharts</span>
         </div>
         <div style="margin-top:12px;font-family:var(--mn);font-size:.63rem;color:var(--tm)">SRM Institute of Science and Technology, Chennai &nbsp;·&nbsp; Keshav Singla + collaborator</div>
       </div>
@@ -1143,21 +1143,21 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <div id="research" class="sec">
   <div class="lbl rv">// PUBLICATIONS</div>
   <h2 class="ttl rv d1">ACTIVE <span class="va">RESEARCH</span></h2>
-  <p class="sub rv d2">[ targeting arXiv · manuscript in progress ]</p>
+  <p class="sub rv d2">[ ongoing research · experiments in progress ]</p>
   <div class="arxiv rv">
     <div class="axbg">arXiv</div>
     <div class="axhdr">
-      <span class="axid">arXiv · cs.LG / cs.CR · 2026 · IN PROGRESS</span>
-      <span class="axst">⚡ MANUSCRIPT IN PROGRESS</span>
+      <span class="axid">cs.LG / cs.CR · 2026 · ONGOING</span>
+      <span class="axst">⚡ EXPERIMENTS IN PROGRESS</span>
     </div>
-    <h3 class="axt">"A Unified Framework for Auditing, Mitigating, and Reporting Attribute Leakage in Large-Scale Face Recognition Systems"</h3>
-    <div class="axa">Authors: Keshav Singla · Abhilipsa Sahoo (collaborator)</div>
+    <h3 class="axt">"Linear Erasure Is Not Enough: Auditing and Removing Demographic Leakage in Face Embeddings"</h3>
+    <div class="axa">Keshav Singla · Abhilipsa Sahoo</div>
     <div class="axi">SRM Institute of Science and Technology, Kattankulathur, Chennai</div>
-    <div class="axal">Abstract</div>
-    <p class="axab">Face recognition models trained on large-scale datasets unintentionally encode sensitive demographic attributes — gender, age, ethnicity — within their embedding spaces. This work presents a unified framework for: (1) quantifying attribute leakage via adversarial inference attacks, (2) mitigating leakage through adversarial disentanglement and embedding regularization using Gradient Reversal Layers, and (3) standardized reporting via IEEE-compatible model cards and cryptographic audit logs. Validated on 200,000 samples achieving 98.4% post-mitigation demographic parity.</p>
+    <div class="axal">Research summary</div>
+    <p class="axab">Face embeddings encode attributes such as gender, age and ethnicity that the recognition task does not need. This work measures that leakage with linear and non-linear probes on identity-disjoint splits, and compares three defences: closed-form linear erasure (LEACE), adversarial training with a gradient reversal layer, and Gaussian noise. On a synthetic testbed with known leakage structure, LEACE brings the linear probe to <span data-ob="leace_lr_max">chance</span> AUC while verification TAR@FAR=1e-3 moves from <span data-ob="tar_base">baseline</span> to <span data-ob="tar_leace">nearly the same</span>; an MLP probe still recovers attributes encoded non-linearly (up to <span data-ob="leace_mlp_max">well above chance</span> AUC). Adversarial training removes little, and noise lowers verification before it lowers leakage. Validation on real ArcFace embeddings is in progress.</p>
     <div style="margin-top:14px;font-family:var(--mn);font-size:.7rem;color:var(--ts)">Associated project: <a href="#projects" style="color:var(--v)">ObscuraAI ↗</a></div>
     <div class="axkw">
-      <span class="kw">Privacy-Preserving ML</span><span class="kw">Adversarial ML</span><span class="kw">Face Recognition</span><span class="kw">Attribute Leakage</span><span class="kw">Fairness</span><span class="kw">Gradient Reversal Layer</span><span class="kw">Demographic Parity</span><span class="kw">Trustworthy AI</span>
+      <span class="kw">Privacy-Preserving ML</span><span class="kw">Adversarial ML</span><span class="kw">Face Recognition</span><span class="kw">Attribute Leakage</span><span class="kw">Fairness</span><span class="kw">Gradient Reversal Layer</span><span class="kw">Concept Erasure</span><span class="kw">Trustworthy AI</span>
     </div>
   </div>
 </div>
@@ -1244,14 +1244,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       <h1 class="case-h1">ObscuraAI — Auditing What a Face Recognition Model Secretly Knows</h1>
       <p class="case-lede">Face recognition systems are graded on accuracy. But their embeddings quietly memorize <strong>who you are</strong> — gender, age, ethnicity — even when they were never trained to. ObscuraAI is a full-stack framework that measures that hidden leakage, suppresses it, and produces a compliance-grade paper trail.</p>
       <div class="case-meta">
-        <span class="chip">PyTorch</span><span class="chip">FastAPI</span><span class="chip">React + Vite</span><span class="chip">scikit-learn</span><span class="chip">Recharts</span><span class="chip">Cryptographic Audit Logs</span>
+        <span class="chip">PyTorch</span><span class="chip">scikit-learn</span><span class="chip">LEACE</span><span class="chip">Gradient Reversal</span><span class="chip">FastAPI</span><span class="chip">React</span>
       </div>
 
       <!-- PROBLEM -->
       <div class="cs-block">
         <div class="cs-kicker">01 — The Problem</div>
-        <p class="cs-p">A face recognition model maps a photo to a high-dimensional <strong>embedding</strong>. Two faces of the same person land close together — that's the intended signal. The unintended signal: those same embeddings are <strong>linearly separable by protected attributes</strong>. An attacker who only ever sees the embeddings — never the original image — can train a simple classifier to recover gender, age bracket, or ethnicity with alarming accuracy.</p>
-        <p class="cs-p">Under <strong>GDPR</strong> and India's <strong>DPDP Act</strong>, that's a latent privacy violation hiding inside a "neutral" vector. Yet there was no standard tooling to <em>quantify</em> it, <em>reduce</em> it without destroying recognition accuracy, or <em>document</em> it for an auditor. ObscuraAI closes all three gaps in one pipeline.</p>
+        <p class="cs-p">A face recognition model maps a photo to a high-dimensional <strong>embedding</strong>. Two faces of the same person land close together — that's the intended signal. The unintended signal: those same embeddings are <strong>linearly separable by protected attributes</strong>. Someone who only sees the embeddings, never the photo, can train a simple classifier to recover gender, age bracket or ethnicity.</p>
+        <p class="cs-p">Data-protection law such as <strong>GDPR</strong> and India's <strong>DPDP Act</strong> treats this kind of information as sensitive. The question this project asks is practical: how much leaks, which removal methods actually work, and what do they cost in recognition accuracy?</p>
       </div>
 
       <!-- APPROACH -->
@@ -1260,8 +1260,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
         <p class="cs-p">A three-stage pipeline, each stage independently measurable:</p>
         <ul class="cs-list">
           <li><strong>Audit (attack it).</strong> Freeze the embeddings and train two adversarial attacker models — a <strong>Logistic Regression</strong> probe (tests linear leakage) and an <strong>MLP</strong> probe (tests non-linear leakage) — to predict each protected attribute. Leakage is scored by <strong>AUC</strong>: 0.5 = the model knows nothing, 1.0 = perfect recovery.</li>
-          <li><strong>Mitigate (defend it).</strong> Apply a <strong>Gradient Reversal Layer (GRL)</strong> for adversarial disentanglement — the network is explicitly penalized for encoding protected attributes — backed by a secondary <strong>Gaussian Noise Injection</strong> sanitization layer. Recognition utility is tracked with <strong>TAR@FAR</strong> so privacy gains never silently break the model.</li>
-          <li><strong>Report (prove it).</strong> Emit <strong>IEEE-style Model Cards</strong> carrying Max Demographic Disparity scores, plus <strong>tamper-evident cryptographic audit logs</strong> so a regulator can verify the result was not edited after the fact.</li>
+          <li><strong>Mitigate.</strong> Compare three defences on the same split: <strong>LEACE</strong> (closed-form linear erasure), adversarial training with a <strong>gradient reversal layer</strong>, and <strong>Gaussian noise</strong>. Each output is re-audited with freshly trained probes, and verification accuracy is measured as <strong>TAR@FAR</strong>.</li>
+          <li><strong>Report.</strong> Write a JSON <strong>model card</strong> with per-group verification and leakage gaps, and a SHA-256 hash of the results file so later edits are detectable.</li>
         </ul>
       </div>
 
@@ -1272,7 +1272,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
           <div class="arch-stage">
             <span class="arch-tag at-in">Input</span>
             <div class="arch-name">Embedding Extractor</div>
-            <div class="arch-desc">PyTorch · 200,000 face samples → frozen embedding space</div>
+            <div class="arch-desc">Synthetic testbed (<span data-ob="n_samples">12,000</span> embeddings) or ArcFace embeddings of FairFace images</div>
           </div>
           <div class="arch-flow">↓</div>
           <div class="arch-row">
@@ -1283,20 +1283,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
             </div>
             <div class="arch-stage">
               <span class="arch-tag at-mit">Stage 2 · Mitigate</span>
-              <div class="arch-name">GRL + Gaussian Noise</div>
-              <div class="arch-desc">Adversarial disentanglement · utility tracked via TAR@FAR</div>
+              <div class="arch-name">LEACE · GRL · Noise</div>
+              <div class="arch-desc">Re-audited with fresh probes · utility via TAR@FAR</div>
             </div>
             <div class="arch-stage">
               <span class="arch-tag at-rep">Stage 3 · Report</span>
-              <div class="arch-name">Model Cards + Crypto Logs</div>
-              <div class="arch-desc">Max Demographic Disparity · tamper-evident trail</div>
+              <div class="arch-name">Model card</div>
+              <div class="arch-desc">Per-group gaps · SHA-256 results digest</div>
             </div>
           </div>
           <div class="arch-flow">↓</div>
           <div class="arch-stage">
             <span class="arch-tag at-in">Surface</span>
             <div class="arch-name">FastAPI backend · React + Recharts dashboard</div>
-            <div class="arch-desc">Live pipeline monitoring · 7 publication-quality visualizations (radar charts, leakage trade-off curves)</div>
+            <div class="arch-desc">Pipeline runs, per-attribute results, trade-off curves</div>
           </div>
         </div>
       </div>
@@ -1305,27 +1305,27 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       <div class="cs-block">
         <div class="cs-kicker">04 — Results</div>
         <div class="cs-results">
-          <div class="csm"><div class="csm-n">200K</div><div class="csm-l">Samples Audited</div></div>
-          <div class="csm"><div class="csm-n">98.4%</div><div class="csm-l">Demographic Parity (post-mitigation)</div></div>
-          <div class="csm"><div class="csm-n">LR+MLP</div><div class="csm-l">Dual Attacker AUC Audit</div></div>
-          <div class="csm"><div class="csm-n">7</div><div class="csm-l">Publication-Quality Visuals</div></div>
+          <div class="csm"><div class="csm-n" data-ob="leace_lr_max">—</div><div class="csm-l">Highest linear-probe AUC after LEACE (0.5 = chance)</div></div>
+          <div class="csm"><div class="csm-n" data-ob="leace_mlp_max">—</div><div class="csm-l">Highest MLP-probe AUC after LEACE</div></div>
+          <div class="csm"><div class="csm-n"><span data-ob="tar_base">—</span> → <span data-ob="tar_leace">—</span></div><div class="csm-l">Verification TAR@FAR=1e-3, before → after LEACE</div></div>
+          <div class="csm"><div class="csm-n" data-ob="tar_noise">—</div><div class="csm-l">TAR@FAR=1e-3 with noise σ=1</div></div>
         </div>
-        <p class="cs-p" style="margin-top:18px">The headline outcome: protected-attribute leakage was driven down toward chance-level AUC while <strong>recognition utility was preserved</strong> under TAR@FAR — the privacy/utility trade-off the field usually treats as a wall. Every run ships with a signed model card, so the result is reproducible and auditable, not just a number in a notebook.</p>
+        <p class="cs-p" style="margin-top:18px">LEACE removes linear leakage at little cost to verification, but a non-linear probe still recovers part of it, so a linear audit alone would wrongly report the embeddings as clean. Adversarial training removed less than expected, and noise hurt verification before it reduced leakage. Numbers are the mean over <span data-ob="seeds">several</span> seeds on the synthetic testbed and are loaded from the <a href="https://github.com/keshavhacker1609/ObscuraAI/blob/main/results/benchmark/summary.json" target="_blank" rel="noopener" style="color:var(--v)">benchmark results file</a>.</p>
       </div>
 
       <!-- DECISIONS -->
       <div class="cs-block">
         <div class="cs-kicker cs-vk">05 — Why These Engineering Decisions</div>
         <ul class="cs-list v">
-          <li><strong>Two attacker models, not one.</strong> LR alone only catches linear leakage; an MLP exposes leakage a linear probe would miss. Reporting both gives an honest upper bound on what an adversary could extract.</li>
-          <li><strong>GRL over naïve noise.</strong> Pure noise degrades recognition accuracy fast. The Gradient Reversal Layer removes attribute signal <em>at the representation level</em>, so utility survives — noise is only a secondary safety net.</li>
-          <li><strong>Cryptographic logs by design.</strong> Fairness claims are worthless if they can be edited after an audit. Tamper-evident logging turns "trust me" into "verify me" — the standard a real compliance review demands.</li>
+          <li><strong>Two probes, not one.</strong> A linear probe only sees linear leakage. The MLP probe is what showed that LEACE leaves non-linear leakage behind.</li>
+          <li><strong>Split by identity.</strong> If the same person appears in train and test, probes partly memorise identities and leakage looks higher than it is. All results use identity-disjoint splits; the benchmark reports the per-sample split as an ablation.</li>
+          <li><strong>Fresh probes after mitigation.</strong> A defence trained against one discriminator can fool that discriminator and still leak. Every defence is re-scored with newly trained probes.</li>
         </ul>
       </div>
 
       <div class="case-cta">
         <a href="https://github.com/keshavhacker1609/ObscuraAI" target="_blank" rel="noopener" class="bp">View Source on GitHub ↗</a>
-        <a href="#research" class="bv" onclick="closeCase()">Read the Paper Abstract →</a>
+        <a href="#research" class="bv" onclick="closeCase()">Read the Research Summary →</a>
       </div>
     </div>
   </article>
@@ -1739,7 +1739,7 @@ const TERM = (function(){
     },
     experience(){ print('EvoDoc (Backend Intern) · DSA SRMIST (Tech Lead) · HackerRank Campus Crew · CODENEX. Opening section →'); go('#experience'); },
     education(){ print('B.Tech CSE @ <span class="t">SRM IST Chennai</span> (CGPA 7.76/10, Class of \'28) · CBSE @ Blooming Dales Int\'l School (2024). Opening section →'); go('#education'); },
-    research(){ print('Paper (in progress, targeting arXiv): <span class="v">"A Unified Framework for Auditing, Mitigating &amp; Reporting Attribute Leakage in Face Recognition"</span>'); go('#research'); },
+    research(){ print('Ongoing research: <span class="v">"Does Attribute Leakage Survive Mitigation? Benchmarking Defences on Face-Recognition Embeddings"</span>'); go('#research'); },
     contact(){ print('Email: <a href="mailto:keshavsingla940@gmail.com">keshavsingla940@gmail.com</a> · Phone: +91 80944 96564'); print('Opening contact →','muted'); go('#contact'); },
     resume(){ print('Downloading résumé…','t'); const a=document.createElement('a'); a.href='Keshav_Singla_Resume.pdf'; a.download=''; a.click(); },
     github(){ print('Opening GitHub →','t'); window.open('https://github.com/keshavhacker1609','_blank'); },
@@ -1963,5 +1963,31 @@ function boot(){
      (e.g. "keshavsingla") → replace YOURCODE below with it. See SETUP.md. -->
 <script data-goatcounter="https://keshavsingla16.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+
+<script>
+/* ObscuraAI numbers: read from the published benchmark results, never typed in by hand. */
+(function () {
+  var URL = 'https://raw.githubusercontent.com/keshavhacker1609/ObscuraAI/main/results/benchmark/summary.json';
+  if (!document.querySelector('[data-ob]')) return;
+  fetch(URL).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || !d.summary) return;
+    var S = d.summary, A = ['gender', 'age_group', 'ethnicity'];
+    var mean = function (k, m) { return S[k] && S[k][m] ? S[k][m].mean : null; };
+    var max = function (k, p) { return Math.max.apply(null, A.map(function (a) { return mean(k, a + '/' + p); })); };
+    var v = {
+      leace_lr_max: max('leace', 'lr'), leace_mlp_max: max('leace', 'mlp'),
+      tar_base: mean('baseline', 'TAR@FAR=0.001'), tar_leace: mean('leace', 'TAR@FAR=0.001'),
+      tar_noise: mean('noise_1', 'TAR@FAR=0.001'),
+      seeds: d.meta && d.meta.seeds ? d.meta.seeds.length : null,
+      n_samples: d.meta && d.meta.n_samples ? d.meta.n_samples.toLocaleString() : null
+    };
+    document.querySelectorAll('[data-ob]').forEach(function (el) {
+      var x = v[el.getAttribute('data-ob')];
+      if (x == null || (typeof x === 'number' && !isFinite(x))) return;
+      el.textContent = typeof x === 'number' && x % 1 !== 0 ? x.toFixed(3) : String(x);
+    });
+  }).catch(function () {});
+})();
+</script>
 </body>
 </html>
