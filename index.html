@@ -41,7 +41,8 @@
 </script>
 <script>
 /* Set the theme before first paint so there is no flash. */
-(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}
+ try{if(sessionStorage.getItem('introSeen')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('no-intro');else document.documentElement.classList.add('intro-on');}catch(e){document.documentElement.classList.add('no-intro')}})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -444,9 +445,50 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line2);paddi
   body::after{display:none}
   .rv,.split .w>span,.name .ch{opacity:1!important;transform:none!important}
 }
+
+/* ───────────── Intro ───────────── */
+#intro{position:fixed;inset:0;z-index:500;pointer-events:all;will-change:transform}
+.no-intro #intro{display:none}
+.intro-on body{overflow:hidden}
+#intro .sheet{position:absolute;inset:0;background:var(--bg)}
+#intro svg.edge{position:absolute;left:0;top:100%;width:100%;height:22vh;display:block;fill:var(--bg);overflow:visible}
+#intro .stage{position:absolute;inset:0;display:grid;place-items:center}
+.mark{position:relative;font-family:var(--serif);font-size:clamp(9rem,34vw,24rem);line-height:.82;letter-spacing:-.04em;display:flex;user-select:none}
+.mark .l{position:relative;display:block;overflow:hidden;padding:0 .02em .08em}
+.mark .l > span{position:relative;display:block;transform:translateY(0);transition:transform .9s var(--ease)}
+.mark .o{color:transparent;-webkit-text-stroke:1px var(--line2)}
+.mark .f{position:absolute;inset:0;color:var(--ink);clip-path:inset(calc((1 - var(--p,0)) * 100%) 0 0 0)}
+.mark .s .f{color:var(--acc)}
+.mark .s{font-style:italic;margin-left:-.06em;padding-right:.14em}
+/* the ink surface: a thin line that rides the fill level */
+.mark .lvl{position:absolute;left:-6%;right:-6%;height:1px;background:var(--acc);opacity:.7;top:calc((1 - var(--p,0)) * 100% * .92);transition:opacity .4s}
+#intro.done .mark .l > span{transform:translateY(-112%)}
+#intro.done .mark .s > span{transition-delay:.07s}
+#intro.done .lvl{opacity:0}
+.intro-foot{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(20px,4vh,40px);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;color:var(--ink2);transition:opacity .5s}
+.intro-foot .count{font-family:var(--serif);font-size:clamp(2.4rem,6vw,4.4rem);line-height:.8;color:var(--ink);font-variant-numeric:tabular-nums}
+.intro-foot .count sup{font-family:var(--mono);font-size:.7rem;color:var(--ink3);margin-left:4px;vertical-align:top}
+.intro-top{position:absolute;left:var(--pad);right:var(--pad);top:clamp(20px,4vh,40px);display:flex;justify-content:space-between;color:var(--ink3);transition:opacity .5s}
+.intro-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--acc);transform-origin:left;transform:scaleX(var(--p,0))}
+#intro.done .intro-foot,#intro.done .intro-top,#intro.done .intro-bar{opacity:0}
+.intro-on .name .ch{transform:translateY(105%)!important}
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true">
+  <div class="sheet"></div>
+  <svg class="edge" viewBox="0 0 100 100" preserveAspectRatio="none"><path id="introEdge" d="M0 0 L100 0 L100 0 Q50 0 0 0 Z"/></svg>
+  <div class="intro-top mono"><span>Keshav Singla</span><span>Portfolio · 2026</span></div>
+  <div class="stage">
+    <div class="mark" id="mark">
+      <span class="l k"><span><span class="o">K</span><span class="f">K</span></span></span>
+      <span class="l s"><span><span class="o">S</span><span class="f">S</span></span></span>
+      <span class="lvl" aria-hidden="true"></span>
+    </div>
+  </div>
+  <div class="intro-foot mono"><span id="introMsg">Loading type</span><span class="count"><span id="introPct">0</span><sup>%</sup></span></div>
+  <div class="intro-bar"></div>
+</div>
 <a class="skip" href="#about">Skip to content</a>
 <div id="prog" aria-hidden="true"></div>
 
@@ -492,7 +534,7 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line2);paddi
 <section id="hero">
   <div class="wrap">
     <div class="hero-meta mono">
-      <span><span class="dot" aria-hidden="true"></span>AI/ML engineering intern at IceBrkr</span>
+      <span><span class="dot" aria-hidden="true"></span>Open to ML research internships</span>
       <span>B.Tech CSE, SRM IST · class of 2028</span>
       <span>Chennai · <span id="clock">--:--</span> IST</span>
     </div>
@@ -556,7 +598,7 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line2);paddi
       <div class="about-body">
         <div class="rv">
           <p>I'm a third-year computer science student at <b>SRM Institute of Science and Technology</b> in Chennai. Most of my work sits where machine learning meets security: <b>auditing models for privacy leakage</b>, testing ML pipelines against <b>adversarial attacks</b>, and building backends that respect privacy law such as India's DPDP Act and the GDPR.</p>
-          <p>I'm currently an <b>AI/ML engineering intern at IceBrkr</b>. Before that I worked on the backend at <b>EvoDoc</b>, a healthtech startup digitising clinical records. On campus I led technical work at the Directorate of Student Affairs and I'm part of the HackerRank Campus Crew and CODENEX.</p>
+          <p>From June to August 2026 I was an <b>AI/ML engineering intern at IceBrkr</b>. Before that I worked on the backend at <b>EvoDoc</b>, a healthtech startup digitising clinical records. On campus I led technical work at the Directorate of Student Affairs and I'm part of the HackerRank Campus Crew and CODENEX.</p>
         </div>
         <div class="rv">
           <div class="stats">
@@ -791,9 +833,9 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line2);paddi
     </div>
     <div class="xp">
       <div class="xp-row rv">
-        <div class="xp-when">Jun 2026 – present<span class="now">● now</span></div>
+        <div class="xp-when">Jun – Aug 2026</div>
         <div><div class="xp-role">AI/ML Engineering Intern</div><div class="xp-org">IceBrkr</div></div>
-        <div class="xp-desc">Building and shipping machine-learning features in the product, from model development to integrating them into production.<div class="tag-row"><span class="tag">Machine learning</span><span class="tag">Python</span><span class="tag">Model development</span></div></div>
+        <div class="xp-desc">Built and shipped machine-learning features in the product, from model development to integrating them into production.<div class="tag-row"><span class="tag">Machine learning</span><span class="tag">Python</span><span class="tag">Model development</span></div></div>
       </div>
       <div class="xp-row rv">
         <div class="xp-when">Feb – Mar 2026</div>
@@ -1097,7 +1139,48 @@ $$('[data-chars]').forEach(function(el,line){
   walk(el);
   $$('.ch',el).forEach(function(c,i){c.style.transitionDelay=(line*0.12+i*0.045)+'s'});
 });
-requestAnimationFrame(function(){requestAnimationFrame(function(){document.body.classList.add('ready')})});
+function startHero(){requestAnimationFrame(function(){requestAnimationFrame(function(){document.body.classList.add('ready')})})}
+
+/* ── Intro: the KS monogram fills with ink as the page actually loads ── */
+(function(){
+  var intro=$('#intro');
+  if(!intro||root.classList.contains('no-intro')){if(intro)intro.remove();startHero();return}
+  var pctEl=$('#introPct'),msg=$('#introMsg'),edge=$('#introEdge');
+  var fontsDone=false,pageDone=false,t0=performance.now(),MIN=1500,shown=0,leaving=false;
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){fontsDone=true});
+  if(document.readyState==='complete')pageDone=true;else addEventListener('load',function(){pageDone=true});
+  setTimeout(function(){fontsDone=pageDone=true},5000); /* never hold the page hostage */
+  function target(){return .12+(fontsDone?.44:0)+(pageDone?.44:0)}
+  (function loop(now){
+    var time=Math.min((now-t0)/MIN,1);
+    var goal=Math.min(target(),.15+time*.85);
+    shown+=(goal-shown)*.09;
+    if(goal>=1&&shown>.995)shown=1;
+    intro.style.setProperty('--p',shown.toFixed(4));
+    pctEl.textContent=Math.round(shown*100);
+    msg.textContent=!fontsDone?'Loading type':!pageDone?'Loading figures':'Ready';
+    if(shown<1)requestAnimationFrame(loop);else leave();
+  })(t0);
+  function leave(){
+    if(leaving)return;leaving=true;
+    try{sessionStorage.setItem('introSeen','1')}catch(e){}
+    setTimeout(function(){
+      intro.classList.add('done');
+      setTimeout(function(){
+        /* Peel the sheet upwards; its bottom edge bows down and flattens as it goes */
+        var d0=performance.now(),D=1050;
+        root.classList.remove('intro-on');startHero();
+        (function peel(now){
+          var x=Math.min((now-d0)/D,1),e=x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+          intro.style.transform='translateY('+(-e*122)+'%)';
+          var bow=Math.sin(Math.min(x*1.25,1)*Math.PI)*100;
+          edge.setAttribute('d','M0 0 L100 0 L100 0 Q50 '+bow.toFixed(1)+' 0 0 Z');
+          if(x<1)requestAnimationFrame(peel);else intro.remove();
+        })(d0);
+      },650);
+    },280);
+  }
+})();
 
 /* ── Section titles: split into words that rise in ── */
 $$('.split').forEach(function(el){
