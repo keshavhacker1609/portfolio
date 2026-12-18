@@ -1,6 +1,6 @@
 # Keshav Singla · Portfolio
 
-Machine-learning engineer working on the privacy and security of ML systems.
+I build across machine learning, backend systems and security.
 B.Tech CSE, SRM IST Chennai, class of 2028.
 
 **Live:** https://keshavhacker1609.github.io/portfolio/
