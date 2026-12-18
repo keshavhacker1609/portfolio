@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
 <title>Keshav Singla · ML engineer, privacy and security of ML systems</title>
 <meta name="description" content="Keshav Singla is a computer science student at SRM IST Chennai working on privacy and security of machine-learning systems: measuring what models leak, testing defences, and building the backends around them."/>
 <meta name="author" content="Keshav Singla"/>
@@ -75,6 +75,8 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17p
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a,button{-webkit-tap-highlight-color:transparent}
+@media (pointer:coarse){.seg button{padding:10px 14px}}
 ::selection{background:var(--acc);color:#fff}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
@@ -453,7 +455,7 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line2);paddi
 #intro .sheet{position:absolute;inset:0;background:var(--bg)}
 #intro svg.edge{position:absolute;left:0;top:100%;width:100%;height:22vh;display:block;fill:var(--bg);overflow:visible}
 #intro .stage{position:absolute;inset:0;display:grid;place-items:center}
-.mark{position:relative;font-family:var(--serif);font-size:clamp(9rem,34vw,24rem);line-height:.82;letter-spacing:-.04em;display:flex;user-select:none}
+.mark{position:relative;font-family:var(--serif);font-size:clamp(9rem,max(34vw,min(52vw,34vh)),24rem);line-height:.82;letter-spacing:-.04em;display:flex;user-select:none}
 .mark .l{position:relative;display:block;overflow:hidden;padding:0 .02em .08em}
 .mark .l > span{position:relative;display:block;transform:translateY(0);transition:transform .9s var(--ease)}
 .mark .o{color:transparent;-webkit-text-stroke:1px var(--line2)}
@@ -465,10 +467,10 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line2);paddi
 #intro.done .mark .l > span{transform:translateY(-112%)}
 #intro.done .mark .s > span{transition-delay:.07s}
 #intro.done .lvl{opacity:0}
-.intro-foot{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(20px,4vh,40px);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;color:var(--ink2);transition:opacity .5s}
+.intro-foot{position:absolute;left:var(--pad);right:var(--pad);bottom:max(clamp(20px,4vh,40px),calc(env(safe-area-inset-bottom) + 12px));display:flex;justify-content:space-between;align-items:flex-end;gap:16px;color:var(--ink2);transition:opacity .5s}
 .intro-foot .count{font-family:var(--serif);font-size:clamp(2.4rem,6vw,4.4rem);line-height:.8;color:var(--ink);font-variant-numeric:tabular-nums}
 .intro-foot .count sup{font-family:var(--mono);font-size:.7rem;color:var(--ink3);margin-left:4px;vertical-align:top}
-.intro-top{position:absolute;left:var(--pad);right:var(--pad);top:clamp(20px,4vh,40px);display:flex;justify-content:space-between;color:var(--ink3);transition:opacity .5s}
+.intro-top{position:absolute;left:var(--pad);right:var(--pad);top:max(clamp(20px,4vh,40px),calc(env(safe-area-inset-top) + 12px));display:flex;justify-content:space-between;color:var(--ink3);transition:opacity .5s}
 .intro-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--acc);transform-origin:left;transform:scaleX(var(--p,0))}
 #intro.done .intro-foot,#intro.done .intro-top,#intro.done .intro-bar{opacity:0}
 .intro-on .name .ch{transform:translateY(105%)!important}
@@ -1224,7 +1226,7 @@ var top=$('#top'),prog=$('#prog'),lastY=0,ticking=false;
 function onScroll(){
   var y=window.scrollY,h=document.documentElement.scrollHeight-innerHeight;
   top.classList.toggle('scrolled',y>20);
-  top.classList.toggle('hide',y>lastY&&y>400&&!document.body.classList.contains('lock'));
+  top.classList.toggle('hide',y>lastY&&y>400&&!document.body.classList.contains('lock')&&!(window.sheetOpen));
   prog.style.transform='scaleX('+(h>0?y/h:0)+')';
   lastY=y;ticking=false;
 }
@@ -1264,7 +1266,7 @@ function segSelect(seg,btn){$$('button',seg).forEach(function(b){b.setAttribute(
 
 /* ── Mobile menu ── */
 var sheet=$('#sheet'),menuBtn=$('#menuBtn');
-function setMenu(open){sheet.classList.toggle('open',open);sheet.setAttribute('aria-hidden',!open);menuBtn.setAttribute('aria-expanded',open);document.body.style.overflow=open?'hidden':'';
+function setMenu(open){sheet.classList.toggle('open',open);if(open)top.classList.remove('hide');window.sheetOpen=open;var mp=menuBtn.querySelector('path');if(mp)mp.setAttribute('d',open?'M6 6l12 12M18 6L6 18':'M4 9h16M4 15h16');menuBtn.setAttribute('aria-label',open?'Close menu':'Open menu');sheet.setAttribute('aria-hidden',!open);menuBtn.setAttribute('aria-expanded',open);document.body.style.overflow=open?'hidden':'';
   $$('nav a',sheet).forEach(function(a,i){a.style.transitionDelay=open?(0.15+i*0.05)+'s':'0s'})}
 menuBtn.addEventListener('click',function(){setMenu(!sheet.classList.contains('open'))});
 $$('#sheet a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
