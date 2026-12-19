@@ -226,6 +226,26 @@ h2.t em{font-style:italic;color:var(--acc)}
 .feature.pop,.row.pop{animation:pop .6s var(--ease)}
 @keyframes pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
+/* Lead project */
+.feature + .feature{margin-top:24px}
+.feature.lead{border-color:var(--line2)}
+.feature.lead h3 em{color:var(--acc)}
+.aj-side{display:flex;flex-direction:column;gap:18px;align-self:start}
+.vlist{list-style:none;padding:8px 22px 4px;position:relative}
+.vlist::before{content:'';position:absolute;left:40px;top:26px;bottom:34px;width:1px;background:var(--line2)}
+.vlist li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;padding:12px 0;position:relative;align-items:start}
+.vlist b{font-family:var(--mono);font-weight:500;font-size:.72rem;justify-self:center;background:var(--card);border:1px solid var(--line2);border-radius:999px;padding:3px 9px;position:relative;z-index:1;color:var(--ink2)}
+.vlist li.now b{background:var(--acc);border-color:var(--acc);color:#fff}
+.vlist span{font-size:.9rem;color:var(--ink2);padding-top:2px}
+.vlist li.now span{color:var(--ink)}
+.vlist li{opacity:0;transform:translateX(-8px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.in .vlist li{opacity:1;transform:none}
+.in .vlist li:nth-child(2){transition-delay:.12s}.in .vlist li:nth-child(3){transition-delay:.24s}.in .vlist li:nth-child(4){transition-delay:.36s}
+.aj-note{border-left:2px solid var(--acc);padding:4px 0 4px 16px}
+.aj-note .mono{font-size:.72rem;color:var(--acc)}
+.aj-note p{font-size:.93rem;color:var(--ink2);margin-top:4px}
+.aj-stack{font-size:.72rem;color:var(--ink3);line-height:1.8}
+
 /* Featured project */
 .feature{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);padding:clamp(24px,3vw,40px);border:1px solid var(--line);border-radius:20px;background:var(--card)}
 .tag-row{display:flex;flex-wrap:wrap;gap:6px}
@@ -569,7 +589,7 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line2);paddi
 
     <div class="hero-grid">
       <div class="rv">
-        <p class="lede">I build across three areas that usually sit apart: <b>machine learning</b>, <b>backend systems</b> and <b>security</b>. I check what models give away, build the APIs and pipelines they run in, and test how both stand up to attackers.</p>
+        <p class="lede">I build across three areas that usually sit apart: <b>machine learning</b>, <b>backend systems</b> and <b>security</b>. I check what models give away, build the APIs and pipelines they run in, and test how both stand up to attackers. My main project, <b>AutoJustice AI NEXUS</b>, turns cybercrime complaints into court-ready draft FIRs for the police.</p>
         <div class="cta">
           <a class="btn btn-solid" href="#work">Selected work <span class="arr">→</span></a>
           <a class="btn btn-line" href="Keshav_Singla_Resume.pdf" download>Résumé (PDF)</a>
@@ -593,6 +613,7 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line2);paddi
 
   <div class="facts" aria-hidden="true">
     <div class="facts-track" id="factsTrack">
+      <span>AutoJustice AI NEXUS · 35 features, 4 versions</span>
       <span>Amazon ML Summer School 2026</span>
       <span>What face data gives away</span>
       <span>Decoys for attacks on AI agents</span><span>Network scanning with CI gating</span>
@@ -641,7 +662,7 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line2);paddi
         <div class="area-no mono">A · Machine learning</div>
         <h3>Models that are measured, not just trained</h3>
         <p>What a model gives away, how it fails, and what a fix really costs. Plus the models inside my products: fraud scoring, crime classification, attack detection.</p>
-        <button type="button" class="area-go" data-filter="ml">ObscuraAI, TrustLens, AutoJustice, Phantom <span class="arr">→</span></button>
+        <button type="button" class="area-go" data-filter="ml">AutoJustice, ObscuraAI, TrustLens, Phantom <span class="arr">→</span></button>
       </div>
       <div class="card area rv" data-go="backend">
         <div class="area-no mono">B · Backend systems</div>
@@ -653,7 +674,7 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line2);paddi
         <div class="area-no mono">C · Security</div>
         <h3>Thinking like the attacker</h3>
         <p>Decoys that profile people attacking AI agents, network scanning with risk scores, tamper-evident evidence handling, and privacy law built into the design.</p>
-        <button type="button" class="area-go" data-filter="security">Phantom, Network Scanner, AutoJustice, ObscuraAI <span class="arr">→</span></button>
+        <button type="button" class="area-go" data-filter="security">AutoJustice, Phantom, Network Scanner, ObscuraAI <span class="arr">→</span></button>
       </div>
     </div>
   </div>
@@ -673,10 +694,53 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line2);paddi
       <button type="button" data-filter="security" aria-pressed="false">Security <sup></sup></button>
     </div>
 
+    <!-- Main project: AutoJustice -->
+    <article class="feature lead rv" data-area="ml backend security" aria-labelledby="ajTitle">
+      <div>
+        <div class="tag-row"><span class="tag acc">Main project</span><span class="tag">ML</span><span class="tag">Backend</span><span class="tag">Security</span><span class="tag">Team of 5</span></div>
+        <div class="row-no mono" style="margin-top:18px">01 · Nov 2025 – present</div>
+        <h3 id="ajTitle">AutoJustice AI <em>NEXUS</em></h3>
+        <div class="sub">A cybercrime complaint, turned into a draft FIR.</div>
+        <p>Cybercrime complaints in India can take weeks to process, and officers spend hours writing FIRs by hand and checking evidence. AutoJustice takes a citizen's complaint and evidence, reads it, checks whether it looks genuine, finds the right legal sections, and hands the officer a court-ready draft FIR to review.</p>
+        <p style="margin-top:.8em">I started it as a plain HTML form and grew it with four teammates, over four versions, into a deployed system with 35 features.</p>
+        <ul class="ticks">
+          <li>Reads complaints with Gemini and maps them to sections of the BNS 2023</li>
+          <li>Reads evidence with OCR, checks images for tampering, and checks video key frames</li>
+          <li>Flags likely fake reports with six separate checks and an ML risk score</li>
+          <li>Hashes every file with SHA-256 and attaches a Section 65B certificate, so evidence holds up in court</li>
+          <li>Citizen portal in six Indian languages that works offline; officer dashboard with a full audit trail</li>
+        </ul>
+        <div class="links-row">
+          <button type="button" class="btn btn-solid btn-sm" data-case="autojustice">Read the case study <span class="arr">→</span></button>
+          <a class="btn btn-line btn-sm" href="https://keshavsingla16-autojustice-ai-nexus.hf.space/" target="_blank" rel="noopener">Live demo ↗</a>
+          <a class="btn btn-line btn-sm" href="https://github.com/keshavhacker1609/AutoJustice-AI-NEXUS" target="_blank" rel="noopener">Code ↗</a>
+        </div>
+      </div>
+
+      <div class="aj-side">
+        <figure class="fig versions" aria-labelledby="figcapV">
+          <div class="chart-head"><span class="mono muted">How it grew</span></div>
+          <ol class="vlist">
+            <li><b>V1</b><span>A plain HTML complaint form. No backend, no AI.</span></li>
+            <li><b>V2</b><span>Python backend and FIR templates.</span></li>
+            <li><b>V3</b><span>Risk scoring, BNS section mapping, SHA-256 chain of custody, court-ready PDFs.</span></li>
+            <li class="now"><b>NEXUS</b><span>Gemini, OCR, image and video forensics, explained decisions, six languages. 35 features, deployed.</span></li>
+          </ol>
+          <figcaption id="figcapV" class="chart-foot">Four versions over three months, from a four-button page to the current system.</figcaption>
+        </figure>
+        <div class="aj-note">
+          <span class="mono">May 2026</span>
+          <p>I sent the project to Mumbai Police. The office of the Joint Commissioner (Law &amp; Order) forwarded it to DCP Operations for review.</p>
+        </div>
+        <div class="aj-stack mono">FastAPI · Gemini 1.5 Pro · Tesseract OCR · OpenCV · scikit-learn · SQLAlchemy · PostgreSQL · Docker</div>
+      </div>
+    </article>
+
     <!-- Featured: ObscuraAI -->
     <article class="feature rv" data-area="ml security" aria-labelledby="obTitle">
       <div>
         <div class="tag-row"><span class="tag acc">Research</span><span class="tag">ML</span><span class="tag">Security</span><span class="tag">Open source</span></div>
+        <div class="row-no mono" style="margin-top:18px">02 · Research</div>
         <h3 id="obTitle">ObscuraAI</h3>
         <div class="sub">What does a face-recognition model know about you?</div>
         <p>Face-recognition systems turn each face into a list of numbers so they can tell people apart. Those numbers quietly carry more than identity: someone holding them can often work out a person's <b>gender, age group or ethnicity</b>, without ever seeing the photo.</p>
@@ -712,37 +776,6 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line2);paddi
 
     <!-- Index of other projects -->
     <div class="index">
-      <div class="row rv" data-area="ml backend security">
-        <button class="row-btn" aria-expanded="false">
-          <span class="row-no">02</span>
-          <span class="row-title">AutoJustice AI Nexus<small>Cybercrime reporting and FIR drafting, with evidence forensics and fake-report checks</small></span>
-          <span class="row-tags"><span class="tag">Live</span><span class="tag">ML</span><span class="tag">Backend</span><span class="tag">Security</span></span>
-          <span class="plus" aria-hidden="true"></span>
-        </button>
-        <div class="row-body"><div><div class="row-inner">
-          <div>
-            <p>A platform for cybercrime complaints. Citizens file a report and upload evidence through a web portal; the system reads it, checks whether the report looks genuine, classifies the crime, and drafts an FIR as a PDF for the police dashboard, where an officer reviews it.</p>
-            <p>Every uploaded file and FIR gets a SHA-256 hash and a Section 65B certificate for chain of custody. Crime sections are mapped to BNS 2023, and personal data is kept separate in line with the DPDP Act.</p>
-            <p>Fake reports go through six checks: keyword stuffing, narrative coherence (Gemini), whether the evidence matches the description, entity consistency, duplicate fingerprints and copy-pasted templates. The combined score sends a report to an FIR, to manual review, or to rejection.</p>
-          </div>
-          <div class="side">
-            <ul class="ticks">
-              <li>OCR on documents and screenshots with Tesseract</li>
-              <li>Image forensics: error level analysis, EXIF checks, noise statistics, screenshot and AI-generated image detection; key-frame checks on video</li>
-              <li>scikit-learn models for fake-report detection, nine crime categories and risk level</li>
-              <li>Officer login with JWT, citizen case tracking, DigiLocker sign-in (OAuth 2.0 with PKCE), jurisdiction detection, scheduled follow-up emails</li>
-              <li>Six languages, installable as an offline-capable web app</li>
-              <li>FastAPI and SQLAlchemy (SQLite locally, PostgreSQL in production), Docker and NGINX</li>
-            </ul>
-            <div class="links-row">
-              <button type="button" class="btn btn-solid btn-sm" data-case="autojustice">Case study <span class="arr">→</span></button>
-              <a class="btn btn-line btn-sm" href="https://keshavsingla16-autojustice-ai-nexus.hf.space/" target="_blank" rel="noopener">Live demo ↗</a>
-              <a class="btn btn-line btn-sm" href="https://github.com/keshavhacker1609/AutoJustice-AI-NEXUS" target="_blank" rel="noopener">Code ↗</a>
-            </div>
-          </div>
-        </div></div></div>
-      </div>
-
       <div class="row rv" data-area="ml backend">
         <button class="row-btn" aria-expanded="false">
           <span class="row-no">03</span>
@@ -1099,7 +1132,7 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line2);paddi
     </article>
 
     <article class="case" data-case="autojustice">
-      <div class="case-top"><span class="mono muted">Case study · AutoJustice AI Nexus</span><button class="icon-btn" data-close aria-label="Close case study">✕</button></div>
+      <div class="case-top"><span class="mono muted">Case study · AutoJustice AI NEXUS · main project</span><button class="icon-btn" data-close aria-label="Close case study">✕</button></div>
       <div class="tag-row"><span class="tag acc">GovTech</span><span class="tag">FastAPI</span><span class="tag">SQLAlchemy</span><span class="tag">Gemini API</span><span class="tag">Tesseract</span><span class="tag">scikit-learn</span><span class="tag">ReportLab</span></div>
       <h2>Cybercrime reports, from upload to a draft FIR</h2>
       <p class="lede-c">Filing a cybercrime complaint usually means a visit to a station and an officer typing it up by hand. AutoJustice lets a citizen file online with their evidence, checks whether the report is genuine, and gives the officer a <strong>draft FIR with a verifiable evidence trail</strong> to review.</p>
@@ -1139,7 +1172,11 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line2);paddi
         <li><strong>Slow work off the request.</strong> Follow-up emails and similar tasks run as FastAPI background tasks so the portal stays responsive.</li>
       </ul>
 
-      <h4>05 · Stack</h4>
+      <h4>05 · How it grew</h4>
+      <p>It started as a plain HTML form with four buttons. Version 2 added a Python backend and FIR templates; version 3 added risk scoring, BNS mapping, the SHA-256 chain of custody and court-ready PDFs, still without AI. NEXUS, the fourth version, brought in Gemini, OCR, image and video forensics, explained decisions and six languages: 35 features in all. I started the project and built it with four teammates.</p>
+      <p>In May 2026 I wrote to Mumbai Police about it, and the office of the Joint Commissioner (Law &amp; Order) forwarded it to DCP Operations for review.</p>
+
+      <h4>06 · Stack</h4>
       <p>FastAPI and SQLAlchemy, with SQLite for local runs and PostgreSQL in production; Gemini API, Tesseract, scikit-learn, OpenCV and ReportLab; Docker with an NGINX reverse proxy. A demo is live on Hugging Face Spaces. It cleared the initial rounds of the HackSecure X International Hackathon 2026.</p>
       <div class="case-cta">
         <a class="btn btn-solid btn-sm" href="https://keshavsingla16-autojustice-ai-nexus.hf.space/" target="_blank" rel="noopener">Open the live demo ↗</a>
