@@ -165,7 +165,7 @@ function onceSeen(node,fn){new IntersectionObserver(function(es,o){if(es[0].isIn
         var r=mx===null?null:w.b.getBoundingClientRect(),near=r?Math.exp(-Math.pow((my-r.top-r.height/2)/r.height,2)*1.4):0,shift=0,out;
         var raw=w.ls.map(function(l,j){
           var v=.52+.34*Math.sin(l.i*1.15+phase);
-          if(near>.05){var d=(mx-r.left-(j+.5)/w.ls.length*r.width)/(parseFloat(getComputedStyle(h).fontSize)*1.1);v+=near*1.1*Math.exp(-d*d)}
+          if(near>.05){var d=(mx-r.left-(j+.5)/w.ls.length*r.width)/(parseFloat(getComputedStyle(w.b).fontSize)*1.1);v+=near*1.1*Math.exp(-d*d)}
           return v});
         for(var k=0;k<5;k++){ /* settle on widths that add up to the word */
           out=raw.map(function(v){return Math.max(.24,Math.min(1,v+shift))});var sum=0,room=0;
@@ -181,9 +181,43 @@ function onceSeen(node,fn){new IntersectionObserver(function(es,o){if(es[0].isIn
     aim(0);all.forEach(function(l){l.v=l.to;put(l)});
     if(reduce)return;
     new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();t0=performance.now();kick()}},{threshold:.3}).observe(h);
-    if(fine){h.addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;kick()});h.addEventListener('pointerleave',function(){mx=null;kick()})}
+    var host=h.closest('.meet')||h;
+    if(fine){host.addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;kick()});host.addEventListener('pointerleave',function(){mx=null;kick()})}
   }
   (document.fonts&&document.fonts.load?document.fonts.load('850 40px Anybody','Keshav'):Promise.resolve()).catch(function(){}).then(function(){hs.forEach(build)});
+})();
+
+/* ── About poster: rings spread through a field of dots; the cursor lights them, a click drops a new ring ── */
+(function(){
+  var box=$('#meet'),cv=$('#meetDots');if(!box||!cv)return;var g=cv.getContext('2d');if(!g)return;
+  var sun=$('.disc',box),pic=$('.portrait',box),W=0,H=0,gap=24,on=false,raf=0,drops=[],start=performance.now();
+  var mx=0,my=0,heat=0,hot=false,sx=0,sy=0;
+  function size(){
+    var k=Math.min(devicePixelRatio||1,1.5);W=box.clientWidth;H=box.clientHeight;cv.width=W*k;cv.height=H*k;g.setTransform(k,0,0,k,0,0);
+    gap=Math.max(15,Math.min(26,W/64));draw(performance.now())}
+  function draw(now){
+    var t=(now-start)/1000,cx=W/2,cy=H*.62,big=gap*.44,cool=new Path2D(),warm=new Path2D(),reach=Math.max(110,W*.11);
+    drops=drops.filter(function(d){return now-d.t<2200});
+    for(var row=0,y=gap/2;y<H+gap;y+=gap*.866,row++)for(var x=row%2?gap:gap/2;x<W+gap;x+=gap){
+      var dist=Math.hypot(x-cx,y-cy),w=.5+.5*Math.sin(dist/(gap*2.6)-t*1.5),r=big*(.16+.62*w*w),p=0;
+      if(heat>.01){var q=Math.hypot(x-mx,y-my)/reach;if(q<2)p=heat*Math.exp(-q*q*1.6)}
+      for(var i=0;i<drops.length;i++){var age=(now-drops[i].t)/2200,z=(Math.hypot(x-drops[i].x,y-drops[i].y)-age*W*.6)/(gap*1.6);if(z>-3&&z<3)p=Math.max(p,(1-age)*Math.exp(-z*z))}
+      r+=(big-r)*p;var path=p>.32?warm:cool;path.moveTo(x+r,y);path.arc(x,y,r,0,6.2832)}
+    g.clearRect(0,0,W,H);g.fillStyle='#3453d6';g.fill(cool);g.fillStyle='#ff6a3d';g.fill(warm)}
+  function frame(now){
+    raf=0;heat+=((hot?1:0)-heat)*.08;
+    var tx=hot?(mx/W-.5):0,ty=hot?(my/H-.5):0;sx+=(tx-sx)*.07;sy+=(ty-sy)*.07;
+    pic.style.setProperty('--px',(sx*W*.014).toFixed(2)+'px');sun.style.setProperty('--px',(-sx*W*.02).toFixed(2)+'px');sun.style.setProperty('--py',(-sy*W*.01).toFixed(2)+'px');
+    draw(now);if(on)raf=requestAnimationFrame(frame)}
+  size();new ResizeObserver(size).observe(box);
+  if(reduce)return;
+  box.classList.add('wait');
+  new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();box.classList.add('go');box.classList.remove('wait')}},{threshold:.25}).observe(box);
+  new IntersectionObserver(function(es){on=es[0].isIntersecting;if(on&&!raf)raf=requestAnimationFrame(frame)}).observe(box);
+  function at(e){var r=box.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top}
+  box.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){at(e);hot=true}});
+  box.addEventListener('pointerleave',function(){hot=false});
+  box.addEventListener('click',function(e){var r=box.getBoundingClientRect();drops.push({x:e.clientX-r.left,y:e.clientY-r.top,t:performance.now()});if(drops.length>4)drops.shift()});
 })();
 
 /* ── The last line: letters widen as the cursor comes near ── */
